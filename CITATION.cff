@@ -30,7 +30,7 @@ keywords:
   - colocalization
   - enteropathogenic Escherichia coli
 license: MIT
-version: 1.0.0
+version: 2.0.0
 date-released: "2026-12-22"
 repository-code: "https://github.com/AlmaAlva-Bioimaging/Spatiotemporal-Dynamic-of-GrlR-and-GrlA"
 preferred-citation:
