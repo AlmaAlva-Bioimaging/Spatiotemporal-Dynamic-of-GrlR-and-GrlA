@@ -1,0 +1,60 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the software itself and the paper below."
+title: "Regulator balance and spatiotemporal organization shape virulence gene activation in enteropathogenic Escherichia coli "
+abstract: "Python scripts, Jupyter notebooks and ImageJ/Fiji macros to quantify the subcellular localization, spatiotemporal dynamics, diffusive behavior and colocalization of protein complexes in enteropathogenic Escherichia coli (EPEC)."
+type: software
+authors:
+  - given-names: Alma
+    family-names: Alva
+    # orcid: "https://orcid.org/0000-0001-8676-8253"
+  - given-names: Rogelio
+    family-names: Hernández-Tamayo
+  - given-names: Carmen
+    family-names: Guadarrama
+  - given-names: Paúl
+    family-names: Hernández-Herrera
+  - given-names: Martin
+    family-names: Thanbichler
+  - given-names: Peter L.
+    family-names: Graumann
+  - given-names: Christopher
+    family-names: Wood
+  - given-names: Adán
+    family-names: Guerrero
+  - given-names: José Luis
+    family-names: Puente
+keywords:
+  - single-molecule tracking
+  - super-resolution microscopy
+  - distance transform
+  - colocalization
+  - enteropathogenic Escherichia coli
+license: MIT
+version: 1.0.0
+date-released: "2026-12-22"
+repository-code: "https://github.com/AlmaAlva-Bioimaging/Spatiotemporal-Dynamic-of-GrlR-and-GrlA"
+preferred-citation:
+  type: article
+  status: submitted
+  title: "Regulator balance and spatiotemporal organization shape virulence gene activation in enteropathogenic Escherichia coli"
+  year: 2026
+  # MODIFY after acceptance: add journal, volume, issue, pages and the article DOI.
+  authors:
+    - given-names: Alma
+      family-names: Alva
+    - given-names: Rogelio
+      family-names: Hernández-Tamayo
+    - given-names: Carmen
+      family-names: Guadarrama
+    - given-names: Paúl
+      family-names: Hernández-Herrera
+    - given-names: Martin
+      family-names: Thanbichler
+    - given-names: Peter L.
+      family-names: Graumann
+    - given-names: Christopher
+      family-names: Wood
+    - given-names: Adán
+      family-names: Guerrero
+    - given-names: José Luis
+      family-names: Puente
