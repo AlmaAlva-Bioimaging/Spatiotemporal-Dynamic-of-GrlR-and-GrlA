@@ -13,7 +13,7 @@ The repository is organized into four analytical modules. Each folder contains i
 | `01_EnhancedResolution_DistanceTransform` | Diffraction-limited images | Enhanced-resolution images, normalized intensity profiles |
 | `02_JACoP_Colocalization` | Enhanced-resolution images | Pearson's and Manders' coefficients |
 | `03_NICD` | Two-channel images | NICD, Proximity AUC |
-| `04_SMT_DistanceTransform` | SMT trajectories | Confinement maps, track localization within the cell, number of diffusive states (AIC/BIC), D and fraction per state |
+| `04_SMT_DistanceTransform` | SMT trajectories | Number of diffusive states (AIC/BIC), D and fraction per state, track location within the cell, MSD |
 
 ### 📁 01_EnhancedResolution_DistanceTransform (Version 2.0)
 
@@ -40,22 +40,17 @@ The repository is organized into four analytical modules. Each folder contains i
 
 ### 📁 04_SMT_DistanceTransform (Version 2.0)
 
-**Function:** Distance Transform analysis and diffusion model selection applied to SMT datasets.
+**Function:** Diffusion model selection, Distance Transform analysis, and mobility comparison applied to SMT datasets.
 
-*Distance Transform analysis*
+- Reads u-track trajectories and Oufti cell meshes, and keeps only the tracks located inside cells.
+- Classifies each trajectory into 'Static', 'Transient', or 'Mobile', and uses the Euclidean Distance Transform and KDE plots to identify its location within the cell.
+- **V2.0 Update:**
+  - Compares diffusion models with 1 to 4 states using the Akaike and Bayesian Information Criteria (AIC/BIC).
+  - Generates bubble plots with the diffusion coefficient (D) and the fraction of each state, and compares growth media with a track-level permutation test.
+  - Simulates 3 populations plus localization noise to test whether they can explain the 4-state fit, and summarizes the result in a figure.
+  - Compares the mobility of two strains using the D of each track, the ensemble mean square displacement (MSD), and the proportion of track states.
 
-- Processes MATLAB-based single-molecule tracking data to classify each trajectory into 'Static', 'Transient', or 'Mobile'.
-- Generates confinement maps and performs targeted Euclidean Distance Transform analysis.
-- Generates comprehensive KDE plots to identify the location of each track within the cell.
-
-*Diffusion model selection (V2.0 Update)*
-
-- Reads u-track trajectories (`.mat`) and Oufti cell meshes, and keeps only the tracks located inside cells.
-- Fits squared displacement (SQD) distributions with 2-, 3-, and 4-state diffusion models and compares them using the Akaike and Bayesian Information Criteria (AIC/BIC).
-- Reports the diffusion coefficient (D) and the fraction of molecules in each state, with confidence intervals.
-- Generates bubble plots (D on a log scale, bubble size = fraction of molecules) to compare growth media and time points, with permutation-test p-values.
-
-> **Note:** Keep all the scripts and notebooks of this module in the same folder. Input/output paths and acquisition parameters (pixel size, frame interval, localization error) must be set before running.
+> **Note:** Keep all the notebooks of this module and `smt_common.py` in the same folder. Input/output paths and acquisition parameters (pixel size, frame interval, confinement radius) must be set in the USER SETTINGS cell before running.
 
 ## 💻 Prerequisites & System Requirements
 
@@ -75,7 +70,7 @@ To ensure full reproducibility, the following software environment is required:
 **Python Environment:**
 
 - Python 3.9+
-- Required libraries: `numpy`, `pandas`, `scipy`, `matplotlib`, `seaborn`, `tifffile`, `opencv-python`
+- Required libraries: `numpy`, `pandas`, `scipy`, `matplotlib`, `seaborn`, `tifffile`, `opencv-python`, `openpyxl`
 - Jupyter Notebook or JupyterLab: required for the SMT notebooks (module 04); recommended (or Google Colab) for interactive visualization of the Distance Transform outputs
 
 ## 📂 Data Availability
